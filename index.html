@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8" />
   <title>Message</title>
 </head>
 <body>
 
-<button onclick="playAudio()">Play Message</button>
+<h3>Playing message...</h3>
 
-<audio id="audio">
+<audio id="audio" autoplay>
   <source src="ajay_audio.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-  function playAudio() {
-    document.getElementById("audio").play();
-  }
+  const audio = document.getElementById("audio");
+
+  // Try autoplay programmatically (helps on some browsers)
+  audio.play().catch(() => {
+    console.log("Autoplay blocked by browser");
+  });
 </script>
 
 </body>
